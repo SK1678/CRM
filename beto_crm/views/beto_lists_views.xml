@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CRM Status Views -->
+    <record id="view_beto_crm_status_tree" model="ir.ui.view">
+        <field name="name">beto.crm.status.tree</field>
+        <field name="model">beto.crm.status</field>
+        <field name="arch" type="xml">
+            <list string="CRM Statuses" editable="bottom" class="beto-dashboard-list">
+                <field name="name" widget="badge" options="{'color_field': 'color'}" class="fw-bold"/>
+                <field name="color" widget="color_picker" width="200px" class="text-center"/>
+                <field name="x_is_lead_pipeline" width="200px" class="text-center"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_beto_crm_status" model="ir.actions.act_window">
+        <field name="name">LeadMaster Statuses</field>
+        <field name="res_model">beto.crm.status</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Project Category Views -->
+    <record id="view_beto_crm_project_category_tree" model="ir.ui.view">
+        <field name="name">beto.crm.project.category.tree</field>
+        <field name="model">beto.crm.project.category</field>
+        <field name="arch" type="xml">
+            <list string="Project Categories" editable="bottom" class="beto-dashboard-list">
+                <field name="name" widget="badge" options="{'color_field': 'color'}" class="fw-bold"/>
+                <field name="color" widget="color_picker" width="200px" class="text-center"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_beto_crm_project_category" model="ir.actions.act_window">
+        <field name="name">LeadMaster Categories</field>
+        <field name="res_model">beto.crm.project.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- CRM Condition Views -->
+    <record id="view_beto_crm_condition_tree" model="ir.ui.view">
+        <field name="name">beto.crm.condition.tree</field>
+        <field name="model">beto.crm.condition</field>
+        <field name="arch" type="xml">
+            <list string="CRM Conditions" editable="bottom" class="beto-dashboard-list">
+                <field name="name" widget="badge" options="{'color_field': 'color'}" class="fw-bold"/>
+                <field name="color" widget="color_picker" width="200px" class="text-center"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_beto_crm_condition" model="ir.actions.act_window">
+        <field name="name">LeadMaster Conditions</field>
+        <field name="res_model">beto.crm.condition</field>
+        <field name="view_mode" >list,form</field>
+    </record>
+</odoo>

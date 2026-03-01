@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Integrate with default CRM App instead of creating a new app ─────── -->
+
+    <!-- Incoming Queries under CRM / Sales -->
+    <menuitem id="menu_beto_incoming_query"
+              name="Incoming Queries"
+              parent="crm.crm_menu_sales"
+              action="action_beto_incoming_query"
+              sequence="15"/>
+
+    <!-- Configuration under CRM / Configuration -->
+    <menuitem id="menu_beto_crm_config_root"
+              name="Lead Master Config"
+              parent="crm.crm_menu_config"
+              sequence="100"/>
+
+    <menuitem id="menu_beto_crm_profiles"
+              name="Profiles"
+              parent="menu_beto_crm_config_root"
+              action="action_beto_crm_profile"
+              sequence="10"/>
+
+    <menuitem id="menu_beto_crm_status"
+              name="Statuses"
+              parent="menu_beto_crm_config_root"
+              action="action_beto_crm_status"
+              sequence="20"/>
+
+    <menuitem id="menu_beto_crm_condition"
+              name="Conditions"
+              parent="menu_beto_crm_config_root"
+              action="action_beto_crm_condition"
+              sequence="30"/>
+
+    <menuitem id="menu_beto_crm_project_category"
+              name="Categories"
+              parent="menu_beto_crm_config_root"
+              action="action_beto_crm_project_category"
+              sequence="40"/>
+
+    <!-- Reporting / Audit under CRM / Reporting -->
+    <menuitem id="menu_beto_audit_history"
+              name="Audit History"
+              parent="crm.crm_menu_report"
+              action="action_beto_audit_history"
+              sequence="100"/>
+
+    <menuitem id="menu_beto_crm_lead_analysis"
+              name="Pipeline Analysis"
+              parent="crm.crm_menu_report"
+              action="action_beto_crm_lead_analysis"
+              sequence="10"/>
+
+</odoo>

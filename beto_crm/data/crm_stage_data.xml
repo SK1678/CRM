@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Seed CRM stages for LeadMaster pipeline.
+            x_is_lead_pipeline = True marks them as LeadMaster stages.
+            noupdate="1" prevents overwrite on module upgrade.
+        -->
+
+        <record id="stage_message_sent" model="crm.stage">
+            <field name="name">Message Sent</field>
+            <field name="sequence">10</field>
+            <field name="x_is_lead_pipeline" eval="True"/>
+            <field name="requirements">Initial contact made via Fiverr inbox.</field>
+        </record>
+
+        <record id="stage_quoted" model="crm.stage">
+            <field name="name">Quoted</field>
+            <field name="sequence">20</field>
+            <field name="x_is_lead_pipeline" eval="True"/>
+            <field name="requirements">Quotation / proposal sent to client.</field>
+        </record>
+
+        <record id="stage_follow_up" model="crm.stage">
+            <field name="name">Follow Up</field>
+            <field name="sequence">30</field>
+            <field name="x_is_lead_pipeline" eval="True"/>
+            <field name="requirements">Following up after initial quote.</field>
+        </record>
+
+        <record id="stage_closed" model="crm.stage">
+            <field name="name">Closed</field>
+            <field name="sequence">40</field>
+            <field name="x_is_lead_pipeline" eval="True"/>
+            <field name="is_won" eval="True"/>
+            <field name="requirements">Lead closed — won or lost.</field>
+        </record>
+
+    </data>
+</odoo>

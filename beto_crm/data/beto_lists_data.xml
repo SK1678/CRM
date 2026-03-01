@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Method -> This is a Selection field in python, so no XML data needed. -->
+
+        <!-- CRM Statuses -->
+        <record id="status_biding" model="beto.crm.status"><field name="name">Biding Status</field><field name="color">1</field></record>
+        <record id="status_submited" model="beto.crm.status"><field name="name">Submited</field><field name="color">2</field></record>
+        <record id="status_replied" model="beto.crm.status"><field name="name">Replied</field><field name="color">3</field></record>
+        <record id="status_sold" model="beto.crm.status"><field name="name">Sold</field><field name="color">10</field></record>
+        <record id="status_direct_order" model="beto.crm.status"><field name="name">Direct Order</field><field name="color">4</field></record>
+        <record id="status_meeting" model="beto.crm.status"><field name="name">Meeting</field><field name="color">5</field></record>
+        <record id="status_quote_provided" model="beto.crm.status"><field name="name">Quote Provided</field><field name="color">6</field></record>
+        <record id="status_quote_provided_meeting" model="beto.crm.status"><field name="name">Quote Provided with Meeting</field><field name="color">7</field></record>
+        <record id="status_complex" model="beto.crm.status"><field name="name">Complex Project</field><field name="color">8</field></record>
+        <record id="status_rejected" model="beto.crm.status"><field name="name">Rejected</field><field name="color">9</field></record>
+        <record id="status_offer_provided" model="beto.crm.status"><field name="name">Offer Provided</field><field name="color">11</field></record>
+        <record id="status_feature_list" model="beto.crm.status"><field name="name">Feature List</field><field name="color">1</field></record>
+        <record id="status_follow_up_cap" model="beto.crm.status"><field name="name">Follow Up</field><field name="color">2</field></record>
+        <record id="status_meeting_schedule" model="beto.crm.status"><field name="name">Meeting Schedule</field><field name="color">3</field></record>
+        <record id="status_work_sample" model="beto.crm.status"><field name="name">Provide Work Sample</field><field name="color">4</field></record>
+        <record id="status_project_summery" model="beto.crm.status"><field name="name">Project Summery</field><field name="color">5</field></record>
+        <record id="status_brief" model="beto.crm.status"><field name="name">Brief</field><field name="color">6</field></record>
+        <record id="status_existing" model="beto.crm.status"><field name="name">Existing</field><field name="color">7</field></record>
+        <record id="status_trading" model="beto.crm.status"><field name="name">Trading</field><field name="color">8</field></record>
+        <record id="status_follow_up_low" model="beto.crm.status"><field name="name">Follow up</field><field name="color">9</field></record>
+        <record id="status_meeting_approached" model="beto.crm.status"><field name="name">Meeting Approached</field><field name="color">10</field></record>
+        <record id="status_sample_provided" model="beto.crm.status"><field name="name">Sample Provided</field><field name="color">11</field></record>
+
+        <!-- Project Categories -->
+        <record id="cat_app" model="beto.crm.project.category"><field name="name">App</field><field name="color">1</field></record>
+        <record id="cat_custom_website" model="beto.crm.project.category"><field name="name">Custom Website</field><field name="color">2</field></record>
+        <record id="cat_apps_website" model="beto.crm.project.category"><field name="name">Apps WEbsite</field><field name="color">3</field></record>
+        <record id="cat_publishing" model="beto.crm.project.category"><field name="name">Publishing</field><field name="color">4</field></record>
+        <record id="cat_ui" model="beto.crm.project.category"><field name="name">UI</field><field name="color">5</field></record>
+        <record id="cat_ux" model="beto.crm.project.category"><field name="name">UX</field><field name="color">6</field></record>
+        <record id="cat_crm" model="beto.crm.project.category"><field name="name">CRM</field><field name="color">7</field></record>
+        <record id="cat_ai" model="beto.crm.project.category"><field name="name">AI</field><field name="color">8</field></record>
+        <record id="cat_wordpress" model="beto.crm.project.category"><field name="name">WordPress</field><field name="color">9</field></record>
+        <record id="cat_shoppify" model="beto.crm.project.category"><field name="name">Shoppify</field><field name="color">10</field></record>
+        <record id="cat_wix" model="beto.crm.project.category"><field name="name">WIx</field><field name="color">11</field></record>
+        <record id="cat_salon" model="beto.crm.project.category"><field name="name">Salon booking</field><field name="color">1</field></record>
+        <record id="cat_ai_apps_web" model="beto.crm.project.category"><field name="name">AI Apps &amp; Web</field><field name="color">2</field></record>
+        <record id="cat_app_website" model="beto.crm.project.category"><field name="name">App &amp; Website</field><field name="color">3</field></record>
+        <record id="cat_existing2" model="beto.crm.project.category"><field name="name">Existing</field><field name="color">4</field></record>
+        <record id="cat_chatbot" model="beto.crm.project.category"><field name="name">Chatbot Integration</field><field name="color">5</field></record>
+        <record id="cat_saas" model="beto.crm.project.category"><field name="name">SAAS</field><field name="color">6</field></record>
+        
+        <!-- CRM Conditions -->
+        <record id="cond_no_chance" model="beto.crm.condition"><field name="name">No chance</field><field name="color">9</field></record>
+        <record id="cond_sold" model="beto.crm.condition"><field name="name">Sold</field><field name="color">10</field></record>
+        <record id="cond_not_responding" model="beto.crm.condition"><field name="name">Not responding</field><field name="color">2</field></record>
+        <record id="cond_negotiating" model="beto.crm.condition"><field name="name">Negotiating</field><field name="color">4</field></record>
+        <record id="cond_interested" model="beto.crm.condition"><field name="name">Interested</field><field name="color">3</field></record>
+
+    </data>
+</odoo>

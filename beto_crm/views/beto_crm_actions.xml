@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Main Lead List Action (LeadMaster pipeline only) ─────────────── -->
+    <record id="action_beto_crm_lead_pipeline" model="ir.actions.act_window">
+        <field name="name">Leads</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('beto_crm.view_beto_crm_lead_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('crm.crm_case_kanban_view_leads')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('beto_crm.view_beto_crm_lead_form')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('beto_crm.view_beto_crm_lead_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('beto_crm.view_beto_crm_lead_graph')}),
+        ]"/>
+        <!-- Filter: only show LeadMaster pipeline leads -->
+        <field name="domain">[('x_is_lead_pipeline', '=', True)]</field>
+        <field name="search_view_id" ref="view_beto_crm_lead_search"/>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'default_x_is_lead_pipeline': True,
+            'default_x_date_entry': False,
+        }</field>
+    </record>
+
+    <!-- ── Create Lead — opens form as modal dialog ──────────────────────── -->
+    <record id="action_beto_crm_lead_new" model="ir.actions.act_window">
+        <field name="name">Create Lead</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_beto_crm_lead_form_modal"/>
+        <field name="target">new</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'default_x_is_lead_pipeline': True,
+            'default_x_date_entry': False,
+            'dialog_size': 'medium',
+            'beto_crm_dialog': True,
+        }</field>
+    </record>
+
+    <!-- ── Server Action: Archive (soft-delete) selected leads ───────────── -->
+    <record id="action_beto_crm_lead_archive" model="ir.actions.server">
+        <field name="name">Archive Lead</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    records.write({'active': False})
+    raise UserError(f"{len(records)} lead(s) archived successfully.")
+        </field>
+    </record>
+
+    <!-- ── Server Action: Restore (unarchive) selected leads ─────────────── -->
+    <record id="action_beto_crm_lead_restore" model="ir.actions.server">
+        <field name="name">Restore Lead</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    records.write({'active': True})
+        </field>
+    </record>
+
+    <!-- ── Pipeline Analysis — Graph & Pivot ──────────────────────────────── -->
+    <record id="action_beto_crm_lead_analysis" model="ir.actions.act_window">
+        <field name="name">Pipeline Analysis</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('beto_crm.view_beto_crm_lead_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('beto_crm.view_beto_crm_lead_graph')}),
+        ]"/>
+        <field name="domain">[('x_is_lead_pipeline', '=', True)]</field>
+        <field name="context">{'search_default_group_status': 1}</field>
+    </record>
+
+    <!-- ── Inject Header Button into Tree View (Breaks circular dependency) ── -->
+    <record id="view_beto_crm_lead_tree_header" model="ir.ui.view">
+        <field name="name">beto.crm.lead.tree.header</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="beto_crm.view_beto_crm_lead_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(beto_crm.action_beto_crm_lead_new)d" type="action" string="+ Add New Lead" class="btn-primary beto-pill-btn"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ── Override default CRM Pipeline Action to show List view initially ── -->
+    <record id="crm.crm_lead_action_pipeline" model="ir.actions.act_window">
+        <!-- Re-define view_mode to list first -->
+        <field name="view_mode">list,kanban,graph,pivot,form,calendar,activity</field>
+        <!-- Explicitly set view_ids so the system cannot override with defaults based on context -->
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('beto_crm.view_beto_crm_lead_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('crm.crm_case_kanban_view_leads')}),
+            (0, 0, {'view_mode': 'calendar', 'view_id': ref('crm.crm_case_calendar_view_leads')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('crm.crm_lead_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('crm.crm_lead_view_graph')})
+        ]"/>
+    </record>
+
+    <!-- ── Override default CRM Leads Action to show List view initially ── -->
+    <record id="crm.crm_lead_all_leads" model="ir.actions.act_window">
+        <!-- Re-define view_mode to list first -->
+        <field name="view_mode">list,kanban,graph,pivot,calendar,form,activity</field>
+        <!-- Explicitly set view_ids so the system cannot override with defaults based on context -->
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('beto_crm.view_beto_crm_lead_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('crm.crm_case_kanban_view_leads')}),
+            (0, 0, {'view_mode': 'calendar', 'view_id': ref('crm.crm_case_calendar_view_leads')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('crm.crm_lead_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('crm.crm_lead_view_graph')})
+        ]"/>
+    </record>
+
+</odoo>

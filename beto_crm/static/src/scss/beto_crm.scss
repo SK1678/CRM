@@ -1,0 +1,296 @@
+/*
+ * beto_crm — Figma-spec UI overrides
+ * Minimal SCSS: badge colors, pill buttons, modal header.
+ * Scoped to [data-model="crm.lead"] and .beto-crm-dialog to avoid global leakage.
+ */
+
+// ── Design Tokens ─────────────────────────────────────────────────────────
+$beto-primary: #1848E1;
+$beto-primary-dark: #1338C0;
+$beto-success: #2D9D5F;
+$beto-danger: #C0392B;
+$beto-info: #2375D1;
+$beto-warning: #F39C12;
+$beto-neutral: #6C757D;
+$beto-surface: #FFFFFF;
+$beto-bg: #F7F8FA;
+$beto-border: #E0E4EA;
+$beto-text: #1A1F36;
+$beto-text-muted: #6B7280;
+
+
+// ── Pill Button style (+ Add New Lead) ────────────────────────────────────
+.beto-pill-btn {
+    border-radius: 20px !important;
+    padding: 6px 20px !important;
+    font-weight: 600 !important;
+    background-color: $beto-primary !important;
+    border-color: $beto-primary !important;
+    color: #fff !important;
+
+    &:hover,
+    &:focus {
+        background-color: $beto-primary-dark !important;
+        border-color: $beto-primary-dark !important;
+    }
+}
+
+
+// ── Dashboard / Header Styling — Scoped to LeadMaster models ─────────────────────
+.o_list_view[data-model="crm.lead"],
+.o_list_view[data-model="beto.incoming.query"] {
+
+    // ── Table Header Style (BLUE HEADER) ──
+    .o_list_table {
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+            tr:first-child th {
+                background-color: $beto-primary !important;
+                color: #ffffff !important;
+                font-weight: 700 !important;
+                text-transform: none !important;
+                border: none !important;
+                padding-top: 12px !important;
+                padding-bottom: 12px !important;
+                white-space: nowrap;
+
+                // Adjust focus/active state
+                &:hover {
+                    background-color: scale-color($beto-primary, $lightness: -5%) !important;
+                }
+            }
+        }
+
+        // Custom Zebra Striping or row spacing
+        .o_data_row {
+            td {
+                border-bottom: 1px solid #f0f0f0 !important;
+                height: 52px;
+                vertical-align: middle;
+                font-size: 13px;
+                color: #444;
+            }
+
+            &:hover td {
+                background-color: #f8faff !important;
+            }
+        }
+    }
+
+    // ── Specific Badge Styles ──
+
+    // Profile Name badge → primary blue pill
+    .o_field_badge[name="x_profile_id"] span.badge,
+    .o_field_widget[name="x_profile_id"] span.badge {
+        background-color: $beto-primary !important;
+        color: #fff !important;
+        border-radius: 20px !important;
+        font-weight: 600;
+        padding: 4px 12px;
+        border: none;
+    }
+
+    // Status (beto_status_id) and Condition badges
+    [name="x_beto_status_id"],
+    [name="x_condition_id"] {
+        span.badge {
+            border-radius: 20px !important;
+            padding: 4px 12px !important;
+            font-weight: 700 !important;
+            text-transform: none !important;
+            border: none !important;
+        }
+    }
+
+    // ── Odoo Color Index Refinement (text-bg-1 to text-bg-11) ──
+    [class*="text-bg-"] {
+        border-radius: 20px !important;
+        padding: 4px 12px !important;
+        font-weight: 700 !important;
+        border: none !important;
+        text-transform: none !important;
+    }
+
+    // Specific index colors to match Figma (1=blue, 10=green, 9=red, etc)
+    .text-bg-1 {
+        background-color: #3498DB !important;
+        color: #fff !important;
+    }
+
+    // Blue
+    .text-bg-2 {
+        background-color: #9B59B6 !important;
+        color: #fff !important;
+    }
+
+    // Purple
+    .text-bg-3 {
+        background-color: #E67E22 !important;
+        color: #fff !important;
+    }
+
+    // Orange
+    .text-bg-4 {
+        background-color: $beto-primary !important;
+        color: #fff !important;
+    }
+
+    // Primary Blue
+    .text-bg-5 {
+        background-color: #16A085 !important;
+        color: #fff !important;
+    }
+
+    // Teal
+    .text-bg-6 {
+        background-color: #27AE60 !important;
+        color: #fff !important;
+    }
+
+    // Green
+    .text-bg-7 {
+        background-color: #7F8C8D !important;
+        color: #fff !important;
+    }
+
+    // Grey
+    .text-bg-10 {
+        background-color: #27AE60 !important;
+        color: #fff !important;
+    }
+
+    // Sold Green
+    .text-bg-9 {
+        background-color: #C0392B !important;
+        color: #fff !important;
+    }
+
+    // Rejected Red
+    .text-bg-11 {
+        background-color: #F1C40F !important;
+        color: #fff !important;
+    }
+
+    // Yellow
+}
+
+
+// ── Modal dialog blue header ──────────────────────────────────────────────
+.modal.o_dialog {
+    .modal-content {
+        border-radius: 12px !important;
+        overflow: hidden;
+        border: none !important;
+    }
+
+    .modal-header {
+        background-color: $beto-primary;
+        padding: 1.25rem 1.5rem !important;
+
+        .modal-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 1;
+        }
+    }
+
+    .modal-footer {
+        padding: 1rem 1.5rem !important;
+        background-color: #f8f9fa;
+        border-top: 1px solid #eee;
+    }
+}
+
+
+// ── Form view refinements ──────────────────────────────────────────────────
+.o_form_view[data-model="crm.lead"],
+.o_form_view[data-model="beto.incoming.query"] {
+    .o_form_sheet {
+        max-width: 1200px !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+        margin-top: 20px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .o_horizontal_separator {
+        color: $beto-primary !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        font-size: 12px !important;
+        letter-spacing: 1px;
+        margin-top: 25px !important;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+}
+
+
+// ── Priority stars — gold color ───────────────────────────────────────────
+.o_priority .o_priority_star,
+.o_field_priority .o_priority_star {
+    color: #F1C40F !important;
+    font-size: 16px;
+
+    &.fa-star-o {
+        color: #ddd !important;
+    }
+}
+
+
+// ── Archived rows — muted style ───────────────────────────────────────────
+.o_list_view .o_data_row.o_tr_link.o_data_row_inactive {
+    opacity: 0.5;
+    background-color: #f9f9f9;
+}
+
+
+// ── Responsive Overrides (Tablet: 1366x768) ──────────────────────────────
+@media (max-width: 1366px) {
+
+    .o_list_view[data-model="crm.lead"],
+    .o_list_view[data-model="beto.incoming.query"] {
+        .o_list_table {
+            thead tr:first-child th {
+                font-size: 12px !important;
+                padding-top: 8px !important;
+                padding-bottom: 8px !important;
+            }
+
+            .o_data_row td {
+                font-size: 12px !important;
+                height: 48px;
+            }
+        }
+    }
+
+    .o_form_view[data-model="crm.lead"],
+    .o_form_view[data-model="beto.incoming.query"] {
+        .o_form_sheet {
+            max-width: 95% !important;
+            padding: 1rem !important;
+        }
+    }
+
+    .modal.o_dialog {
+        .modal-dialog {
+            max-width: 90% !important;
+            margin: 1.75rem auto;
+        }
+
+        .modal-header {
+            padding: 1rem !important;
+
+            .modal-title {
+                font-size: 18px;
+            }
+        }
+    }
+}

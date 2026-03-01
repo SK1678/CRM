@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Incoming Query List View ─────────────────────────────────────── -->
+    <record id="view_beto_incoming_query_tree" model="ir.ui.view">
+        <field name="name">beto.incoming.query.tree</field>
+        <field name="model">beto.incoming.query</field>
+        <field name="arch" type="xml">
+            <list string="Incoming Queries"
+                  decoration-muted="state == 'rejected'"
+                  decoration-success="state == 'converted'"
+                  class="beto-dashboard-list">
+                <field name="id" string="ID"/>
+                <field name="x_incoming_query_date" string="Date" widget="date" options="{'format': 'M/d/yyyy'}"/>
+                <field name="x_user_id" string="User Name"/>
+                <field name="x_method" string="Method" widget="badge" 
+                       decoration-info="x_method == 'client_message'"
+                       decoration-muted="x_method == 'new_query'"
+                       decoration-warning="x_method == 'follow_up'"/>
+                <field name="client_name" string="Client User Name" class="text-primary"/>
+                <field name="x_profile_id" string="Account Name" widget="badge" options="{'color_field': 'x_profile_id_color'}"/>
+                <field name="x_amount" string="Amount $" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="x_beto_status_id" string="Satus" widget="badge" options="{'color_field': 'x_beto_status_id_color'}"/>
+                
+                <field name="x_quote_link_text" string="Quote Link" widget="url" options="{'link_field': 'x_quote_link', 'icon': 'fa-file-text-o'}"/>
+                <field name="x_project_category_id" string="Project Category" widget="badge" options="{'color_field': 'x_project_category_id_color'}"/>
+                <field name="x_note" string="Note"/>
+                <field name="fiverr_inbox_link" string="Job Link" widget="url" text="Inbox" options="{'icon': 'fa-external-link'}"/>
+                
+                <!-- Hidden helper fields -->
+                <field name="state" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="x_profile_id_color" column_invisible="True"/>
+                <field name="x_beto_status_id_color" column_invisible="True"/>
+                <field name="x_project_category_id_color" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Incoming Query Form View ─────────────────────────────────────── -->
+    <record id="view_beto_incoming_query_form" model="ir.ui.view">
+        <field name="name">beto.incoming.query.form</field>
+        <field name="model">beto.incoming.query</field>
+        <field name="arch" type="xml">
+            <form string="Add New Query/Activity">
+                <header invisible="not id">
+                    <button name="action_convert_to_lead"
+                            string="Convert to Lead"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <button name="action_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,converted,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title" invisible="id">
+                        <h1>Add New Query/Activity</h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="x_incoming_query_date" string="Date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="x_user_id" string="User Name" required="1" placeholder="Your name or team member name"/>
+                            <p class="text-muted small mt-n2">Person handling this query</p>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="x_method" string="Method" required="1"/>
+                        </group>
+                        <group>
+                            <field name="client_name" string="Client User Name" required="1" placeholder="aleksandar_digi"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="x_profile_id" string="Account Name" required="1" placeholder="emp_thunder_Fiverr"/>
+                        </group>
+                        <group>
+                            <field name="x_amount" string="Amount $" required="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="x_beto_status_id" string="Status" required="1" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="x_project_category_id" string="Project Category" required="1" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <group col="1">
+                        <field name="x_quote_link" string="Quote Link" placeholder="https://docs.google.com/..."/>
+                    </group>
+
+                    <group col="1">
+                        <field name="x_quote_link_text" string="Quote Link Display Text" placeholder="CallSync Pro app | Emp_th..."/>
+                        <p class="text-muted small mt-n2">This text will be displayed in the table</p>
+                    </group>
+
+                    <group col="1">
+                        <field name="fiverr_inbox_link" string="Job Link (Fiverr Inbox)" required="1" placeholder="https://www.fiverr.com/inbox/aleksandar_digi"/>
+                    </group>
+
+                    <group col="1">
+                        <field name="x_note" string="Note" placeholder="Sold, Not responded, etc." widget="text"/>
+                    </group>
+
+                    <group string="Linked Record" invisible="state == 'new'">
+                        <field name="crm_lead_id" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <button string="Add Activity" type="object" name="action_add_query_only" class="btn-primary" invisible="id"/>
+                    <button string="Convert to Lead" type="object" name="action_convert_to_lead" class="btn-info" invisible="id"
+                            confirm="Do you want to add this query and immediately convert it to a lead?"/>
+                    <button string="Save Changes" type="object" name="action_save_and_close" class="btn-primary" invisible="not id"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Incoming Query Search View ───────────────────────────────────── -->
+    <record id="view_beto_incoming_query_search" model="ir.ui.view">
+        <field name="name">beto.incoming.query.search</field>
+        <field name="model">beto.incoming.query</field>
+        <field name="arch" type="xml">
+            <search string="Search Incoming Queries">
+                <field name="client_name"/>
+                <field name="x_profile_id" string="Profile"/>
+                <filter name="f_new"       string="New"       domain="[('state','=','new')]"/>
+                <filter name="f_converted" string="Converted" domain="[('state','=','converted')]"/>
+                <filter name="f_rejected"  string="Rejected"  domain="[('state','=','rejected')]"/>
+                <group>
+                    <filter name="grp_profile" string="Profile" context="{'group_by':'x_profile_id'}"/>
+                    <filter name="grp_state"   string="State"   context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Incoming Query Action ─────────────────────────────────────────── -->
+    <record id="action_beto_incoming_query" model="ir.actions.act_window">
+        <field name="name">Incoming Queries</field>
+        <field name="res_model">beto.incoming.query</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_f_new': 1}</field>
+    </record>
+
+</odoo>

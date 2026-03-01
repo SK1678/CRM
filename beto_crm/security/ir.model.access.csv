@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_beto_crm_profile_user,beto.crm.profile user,beto_crm.model_beto_crm_profile,beto_crm.group_beto_crm_user,1,0,0,0
+access_beto_crm_profile_manager,beto.crm.profile manager,beto_crm.model_beto_crm_profile,beto_crm.group_beto_crm_manager,1,1,1,1
+access_beto_incoming_query_user,beto.incoming.query user,beto_crm.model_beto_incoming_query,beto_crm.group_beto_crm_user,1,1,1,0
+access_beto_incoming_query_manager,beto.incoming.query manager,beto_crm.model_beto_incoming_query,beto_crm.group_beto_crm_manager,1,1,1,1
+access_beto_audit_history_user,beto.audit.history user,beto_crm.model_beto_audit_history,beto_crm.group_beto_crm_user,1,0,0,0
+access_beto_audit_history_manager,beto.audit.history manager,beto_crm.model_beto_audit_history,beto_crm.group_beto_crm_manager,1,0,0,0
+access_beto_crm_status_user,beto.crm.status user,beto_crm.model_beto_crm_status,beto_crm.group_beto_crm_user,1,0,0,0
+access_beto_crm_status_manager,beto.crm.status manager,beto_crm.model_beto_crm_status,beto_crm.group_beto_crm_manager,1,1,1,1
+access_beto_crm_project_category_user,beto.crm.project.category user,beto_crm.model_beto_crm_project_category,beto_crm.group_beto_crm_user,1,0,0,0
+access_beto_crm_project_category_manager,beto.crm.project.category manager,beto_crm.model_beto_crm_project_category,beto_crm.group_beto_crm_manager,1,1,1,1
+access_beto_crm_condition_user,beto.crm.condition user,beto_crm.model_beto_crm_condition,beto_crm.group_beto_crm_user,1,0,0,0
+access_beto_crm_condition_manager,beto.crm.condition manager,beto_crm.model_beto_crm_condition,beto_crm.group_beto_crm_manager,1,1,1,1

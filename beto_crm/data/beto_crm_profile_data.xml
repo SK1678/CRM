@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Seed platform profiles (App_Oreo typical from Figma sample data) -->
+        <record id="profile_app_oreo" model="beto.crm.profile">
+            <field name="name">App_Oreo</field>
+        </record>
+        <record id="profile_fiverr_main" model="beto.crm.profile">
+            <field name="name">Fiverr_Main</field>
+        </record>
+        <record id="profile_upwork" model="beto.crm.profile">
+            <field name="name">Upwork_Dev</field>
+        </record>
+    </data>
+</odoo>

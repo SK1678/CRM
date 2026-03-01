@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Audit History List View ──────────────────────────────────────── -->
+    <record id="view_beto_audit_history_tree" model="ir.ui.view">
+        <field name="name">beto.audit.history.tree</field>
+        <field name="model">beto.audit.history</field>
+        <field name="arch" type="xml">
+            <list string="Audit History" create="0" edit="0" delete="0" class="beto-dashboard-list">
+                <field name="create_date" string="Changed At" widget="datetime"/>
+                <field name="create_uid" string="Changed By" widget="many2one_avatar_user"/>
+                <field name="res_name" string="Lead" class="fw-bold text-primary"/>
+                <field name="res_id" string="Lead ID" optional="hide"/>
+                <field name="changed_fields" string="Fields Changed" widget="badge"/>
+                <field name="diff_flow_html" widget="html" string="Visual Change Flow" class="beto-html-column"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ── Audit History Form View (read-only) ──────────────────────────── -->
+    <record id="view_beto_audit_history_form" model="ir.ui.view">
+        <field name="name">beto.audit.history.form</field>
+        <field name="model">beto.audit.history</field>
+        <field name="arch" type="xml">
+            <form string="Audit Record" create="0" edit="0" delete="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <span class="text-muted fs-4">Audit on: </span>
+                            <field name="res_name" readonly="1" class="text-primary"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="change_details" string="Change Details">
+                            <field name="create_uid" string="Changed By" widget="many2one_avatar_user" readonly="1"/>
+                            <field name="create_date" string="Changed At" readonly="1"/>
+                        </group>
+                        <group name="record_details" string="Record Metadata">
+                            <field name="res_model" string="Model" readonly="1"/>
+                            <field name="res_id" string="Record ID" readonly="1"/>
+                            <field name="changed_fields" string="Fields" readonly="1" widget="badge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Visual Data Flow">
+                            <field name="diff_flow_html" readonly="1" widget="html" nolabel="1"/>
+                        </page>
+                        <page string="Diff Summary (Text)">
+                            <field name="diff_summary" readonly="1" widget="text" nolabel="1"/>
+                        </page>
+                        <page string="Raw Data Snapshot">
+                            <group>
+                                <group string="Before (Old Data)">
+                                    <field name="old_data" widget="text" readonly="1" nolabel="1"/>
+                                </group>
+                                <group string="After (New Data)">
+                                    <field name="new_data" widget="text" readonly="1" nolabel="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Audit History Search View ────────────────────────────────────── -->
+    <record id="view_beto_audit_history_search" model="ir.ui.view">
+        <field name="name">beto.audit.history.search</field>
+        <field name="model">beto.audit.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Audit Log">
+                <field name="res_name" string="Lead Name"/>
+                <field name="res_id"   string="Lead ID"/>
+                <field name="create_uid" string="Changed By"/>
+                <field name="changed_fields" string="Fields Changed"/>
+                <group>
+                    <filter name="grp_lead"    string="Lead"       context="{'group_by':'res_id'}"/>
+                    <filter name="grp_user"    string="Changed By" context="{'group_by':'create_uid'}"/>
+                    <filter name="grp_date"    string="Date"       context="{'group_by':'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ── Audit History Action — general ───────────────────────────────── -->
+    <record id="action_beto_audit_history" model="ir.actions.act_window">
+        <field name="name">Audit History</field>
+        <field name="res_model">beto.audit.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('res_model', '=', 'crm.lead')]</field>
+    </record>
+
+    <!-- ── Audit History Action — per lead (smart button context) ───────── -->
+    <record id="action_beto_audit_history_lead" model="ir.actions.act_window">
+        <field name="name">Audit Log</field>
+        <field name="res_model">beto.audit.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('res_model', '=', 'crm.lead')]</field>
+        <field name="context">{'search_default_res_id': active_id}</field>
+    </record>
+
+</odoo>

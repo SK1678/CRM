@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SCREEN 1 — LeadMaster Custom List (Tree) View
+         ══════════════════════════════════════════════════════════════════ -->
+    <record id="view_beto_crm_lead_tree" model="ir.ui.view">
+        <field name="name">beto.crm.lead.tree</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <list string="Leads" decoration-muted="x_condition_name == 'No chance'" class="beto-dashboard-list">
+                <header>
+                </header>
+                <field name="id" string="ID"/>
+                <field name="x_date_entry" string="Date" widget="date" options="{'format': 'M/d/yyyy'}"/>
+                <field name="name" string="Client" class="fw-bold text-primary"/>
+                <field name="x_fiverr_inbox_link" string="Job Link" widget="url" text="Inbox" options="{'icon': 'fa-external-link'}"/>
+                
+                <field name="x_profile_id" string="Profile Name" widget="badge" options="{'color_field': 'x_profile_id_color'}"/>
+                <field name="x_beto_status_id" string="Status" widget="badge" options="{'color_field': 'x_beto_status_id_color'}"/>
+                <field name="x_note" string="Note"/>
+                
+                <field name="x_meeting_link" string="Meet" widget="url" text="Meet" options="{'icon': 'fa-video-camera'}"/>
+                <field name="x_quote_link" string="Quote" widget="url" text="Quote" options="{'icon': 'fa-file-text-o'}"/>
+                
+                <field name="priority" string="Priority" widget="priority"/>
+                <field name="x_condition_id" string="Condition" widget="badge" options="{'color_field': 'x_condition_id_color'}"/>
+                
+                <!-- Hidden helper fields -->
+                <field name="x_condition_name" column_invisible="True"/>
+                <field name="x_profile_id_color" column_invisible="True"/>
+                <field name="x_beto_status_id_color" column_invisible="True"/>
+                <field name="x_condition_id_color" column_invisible="True"/>
+                <field name="stage_id" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SCREEN 2 & 3 — LeadMaster Custom Form View (Dialog)
+         ══════════════════════════════════════════════════════════════════ -->
+    <record id="view_beto_crm_lead_form" model="ir.ui.view">
+        <field name="name">beto.crm.lead.form</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <form string="LeadMaster Lead Form">
+                <header>
+                    <!-- Conversion flow -->
+                    <button name="action_convert_to_opportunity_beto"
+                            type="object"
+                            string="Convert to Opportunity"
+                            class="btn-primary"
+                            invisible="type == 'opportunity'"/>
+                    
+                    <!-- Sales workflow -->
+                    <button name="action_sale_quotations_new" 
+                            string="New Quotation" 
+                            type="object" 
+                            class="btn-primary" 
+                            invisible="type == 'lead' or probability == 100"/>
+                    
+                    <button name="action_set_won_rainbowman" 
+                            string="Mark Won" 
+                            type="object" 
+                            class="btn-success" 
+                            invisible="type == 'lead' or probability == 100"/>
+                    
+                    <button name="%(crm.crm_lead_lost_action)d" 
+                            string="Mark Lost" 
+                            type="action" 
+                            class="btn-secondary" 
+                            invisible="type == 'lead' or (active == False and probability == 0)"/>
+
+                    <field name="stage_id" widget="statusbar" 
+                           options="{'clickable': '1'}"
+                           invisible="type == 'lead'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <field name="type" invisible="1"/>
+                        <field name="probability" invisible="1"/>
+                        <field name="active" invisible="1"/>
+                        <label for="name" string="Client's Name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Enter client name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="id" string="ID" readonly="1" placeholder="Auto-generated"/>
+                        </group>
+                    <group>
+                        <group>
+                            <field name="partner_id" string="Customer" placeholder="Company or person name..."/>
+                        </group>
+                        <group>
+                            <field name="x_date_entry" string="Date of Entry" widget="date" required="1"/>
+                        </group>
+                    </group>
+                    </group>
+                    
+                    <group col="1">
+                        <field name="x_fiverr_inbox_link" string="Fiverr Inbox Link" widget="url" required="1" placeholder="https://www.fiverr.com/inbox/username"/>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="x_profile_id" string="Profile Name" required="1" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="x_beto_status_id" string="Status" required="1" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="priority" string="Priority" widget="priority" required="1"/>
+                        </group>
+                        <group>
+                            <field name="x_condition_id" string="Condition" required="1" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="x_meeting_link" string="Meeting Link" widget="url" placeholder="https://meet.google.com/..."/>
+                        </group>
+                        <group>
+                            <field name="x_quote_link" string="Quote Link" widget="url" placeholder="https://docs.google.com/..."/>
+                        </group>
+                    </group>
+
+                    <group col="1">
+                        <field name="x_note" string="Note" placeholder="Add any notes here..." widget="text"/>
+                        <p class="text-muted small ms-1 mt-n2" style="font-size:11px;">Max 200 characters</p>
+                    </group>
+
+                    <!-- Hidden fields — available in standard CRM but not in Figma modal -->
+                    <group invisible="1">
+                        <field name="x_method"/>
+                        <field name="x_project_category_ids"/>
+                        <field name="x_amount"/>
+                        <field name="x_incoming_query_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Analytics View — Pivot -->
+    <record id="view_beto_crm_lead_pivot" model="ir.ui.view">
+        <field name="name">beto.crm.lead.pivot</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <pivot string="LeadMaster Analysis" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="x_beto_status_id" type="col"/>
+                <field name="x_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Analytics View — Graph -->
+    <record id="view_beto_crm_lead_graph" model="ir.ui.view">
+        <field name="name">beto.crm.lead.graph</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <graph string="LeadMaster Analysis" type="bar" sample="1">
+                <field name="user_id"/>
+                <field name="x_beto_status_id" group="1"/>
+                <field name="x_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Modal Form View (with footer) -->
+    <record id="view_beto_crm_lead_form_modal" model="ir.ui.view">
+        <field name="name">beto.crm.lead.form.modal</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="beto_crm.view_beto_crm_lead_form"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <footer>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <button string="Create Lead" type="object" name="action_create_and_close" class="btn-primary" invisible="id != False"/>
+                    <button string="Save" type="object" name="action_save_and_close" class="btn-primary" invisible="not id"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SCREEN 4 — LeadMaster Search View
+         ══════════════════════════════════════════════════════════════════ -->
+    <record id="view_beto_crm_lead_search" model="ir.ui.view">
+        <field name="name">beto.crm.lead.search</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <search string="Search Leads">
+                <field name="name" string="Client's Name"/>
+                <field name="x_fiverr_inbox_link" string="Link"/>
+                <field name="x_profile_id" string="Profile"/>
+                <field name="x_beto_status_id" string="Status"/>
+                <field name="x_project_category_ids" string="Category"/>
+                <field name="user_id" string="Salesperson"/>
+
+                <filter name="my_leads" string="My Leads" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="priority_high" string="High Priority" domain="[('priority', 'in', ('3', '4', '5'))]"/>
+                <separator/>
+                <filter name="created_today" string="Created Today" domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), ('create_date', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                
+                <group>
+                    <filter name="group_profile" string="Profile Name" context="{'group_by': 'x_profile_id'}"/>
+                    <filter name="group_method" string="Method" context="{'group_by': 'x_method'}"/>
+                    <filter name="group_status" string="Beto Status" context="{'group_by': 'x_beto_status_id'}"/>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_condition" string="Condition" context="{'group_by': 'x_condition_id'}"/>
+                    <filter name="group_date" string="Entry Date" context="{'group_by': 'x_date_entry'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         SCREEN 5 — NATIVE CRM INHERITANCE
+         ══════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Inherit Lead/Opportunity Form View -->
+    <record id="view_crm_lead_form_inherit_beto" model="ir.ui.view">
+        <field name="name">crm.lead.form.beto.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="%(beto_crm.action_beto_audit_history_lead)d" type="action" class="oe_stat_button" icon="fa-history" invisible="not id">
+                    <span class="o_stat_info"><span class="o_stat_text">Audit Log</span></span>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='lead_partner']" position="before">
+                <group string="LeadMaster Data" name="beto_crm_group">
+                    <field name="x_fiverr_inbox_link" widget="url"/>
+                    <field name="x_profile_id"/>
+                    <field name="x_method"/>
+                    <field name="x_beto_status_id" options="{'color_field': 'color', 'no_create': True}"/>
+                    <field name="x_project_category_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}"/>
+                    <field name="x_condition_id" options="{'color_field': 'color', 'no_create': True}"/>
+                    <field name="x_amount"/>
+                    <field name="x_incoming_query_id" invisible="not x_incoming_query_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_beto_crm_lead_kanban" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.beto</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="quick_create">0</attribute>
+                <attribute name="on_create">beto_crm.action_beto_crm_lead_new</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Lead Tree View -->
+    <record id="view_crm_lead_tree_inherit_beto" model="ir.ui.view">
+        <field name="name">crm.lead.tree.beto.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_profile_id_color" column_invisible="True"/>
+                <field name="x_beto_status_id_color" column_invisible="True"/>
+                <field name="x_condition_id_color" column_invisible="True"/>
+                <field name="x_profile_id" optional="show"/>
+                <field name="x_method" optional="show"/>
+                <field name="x_beto_status_id" widget="badge" optional="show" options="{'color_field': 'x_beto_status_id_color'}"/>
+                <field name="x_condition_id" widget="badge" optional="show" options="{'color_field': 'x_condition_id_color'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Opportunity Tree View -->
+    <record id="view_crm_oppor_tree_inherit_beto" model="ir.ui.view">
+        <field name="name">crm.opportunity.tree.beto.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_profile_id_color" column_invisible="True"/>
+                <field name="x_beto_status_id_color" column_invisible="True"/>
+                <field name="x_condition_id_color" column_invisible="True"/>
+                <field name="x_profile_id" optional="show"/>
+                <field name="x_method" optional="show"/>
+                <field name="x_beto_status_id" widget="badge" optional="show" options="{'color_field': 'x_beto_status_id_color'}"/>
+                <field name="x_condition_id" widget="badge" optional="show" options="{'color_field': 'x_condition_id_color'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
